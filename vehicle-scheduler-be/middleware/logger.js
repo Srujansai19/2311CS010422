@@ -5,7 +5,7 @@ async function Log(stack,level,packageName,message) {
     try{
         const response=await axios.post(
             process.env.LOG_API,
-            { stack, level, package: packageName,message},
+            { stack,level,package: packageName,message},
             {
                 headers:{
                     Authorization:`Bearer ${process.env.ACCESS_TOKEN}`,
@@ -14,7 +14,7 @@ async function Log(stack,level,packageName,message) {
             }
         );
         return response.data;
-    } catch(error) {
+    } catch(error){
         console.log("Unable to send log",error.message);
     }
 }
